@@ -165,9 +165,10 @@ session. `--allowedTools "Bash(cargo test:*)"` after `--` widens it further;
 never `--mode bypassPermissions` or `--dangerously-skip-permissions` unless the
 user asked.
 
-Runs open in Remote Control by default: `status <id>` prints a claude.ai link
-the user can open on the web or in the Claude app (on the run's account). Pass
-`--no-remote-control` when the user does not want that.
+Runs stay off Remote Control by default, so they do not fill the Claude app's
+sidebar. Pass `--remote-control` when the user wants to open the run from
+claude.ai/code or the Claude app; `status <id>` then prints its link (on the
+run's account).
 
 To see or change a running run's mode, no restart needed:
 

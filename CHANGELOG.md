@@ -20,13 +20,15 @@ has its own version and first shipped in 0.8.0.
   `<id>.delivered`, `<id>.started` and `<id>.reply.md` (the turn's answer) beside
   it, so another agent on the machine can hand work to an open Desktop or
   terminal session and read the answer back.
-- Runs open in Remote Control by default, so claude.ai/code and the Claude app
-  list them, named `<name> · <id>` (or `claude-proxy <id>`), on the run's
-  account. Each Claude process reattaches the same session, so the link stays
+- `run --remote-control` opens the run in Remote Control, so claude.ai/code and
+  the Claude app list it, named `<name> · <id>` (or `claude-proxy <id>`), on the
+  run's account. Off by default: each remote session is a sidebar row of its own
+  in the Claude app, which dozens of runs bury. `--no-remote-control` is kept and
+  does nothing. Each Claude process reattaches the same session, so the link stays
   the same; it is online while the run's Claude is running or warm.
-  `run --no-remote-control` and the proxy-runs `remote_control: false` turn it
-  off. `status` shows the link, `--json` and `runs --json` `remote_control`,
-  `remote_url` and `remote_error`. Runs started before this keep it off.
+  The proxy-runs `remote_control: true` turns it on too. `status` shows the
+  link, `--json` and `runs --json` `remote_control`, `remote_url` and
+  `remote_error`.
 
 - `claude-proxy mode <id>` shows a run's permission mode and what set it (how
   it started, an `allow` grant, or `mode`); `mode <id> <MODE>` changes it. A

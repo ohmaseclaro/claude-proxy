@@ -838,11 +838,19 @@ fn a_runs_mode_is_shown_and_changed_live_settling_what_it_would_not_ask() {
 }
 
 #[test]
-fn a_run_opens_in_remote_control_unless_told_not_to() {
+fn a_run_opens_in_remote_control_only_when_asked() {
     let env = setup();
     let id = stdout(&cp(
         &env,
-        &["run", "--account", "claude", "--name", "fix ci", "hi"],
+        &[
+            "run",
+            "--account",
+            "claude",
+            "--remote-control",
+            "--name",
+            "fix ci",
+            "hi",
+        ],
     ));
     cp(&env, &["wait", &id, "--timeout", "30"]);
     let s = status(&env, &id);
@@ -869,10 +877,7 @@ fn a_run_opens_in_remote_control_unless_told_not_to() {
         ]
     );
 
-    let id = stdout(&cp(
-        &env,
-        &["run", "--account", "claude", "--no-remote-control", "hi"],
-    ));
+    let id = stdout(&cp(&env, &["run", "--account", "claude", "hi"]));
     cp(&env, &["wait", &id, "--timeout", "30"]);
     let s = status(&env, &id);
     assert_eq!(
