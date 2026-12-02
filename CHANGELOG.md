@@ -11,6 +11,15 @@ has its own version and first shipped in 0.8.0.
 
 ## [Unreleased]
 
+### Changed
+
+- A run on the caller's own account is a run like any other. `run` used to
+  start nothing there (exit 3) and the proxy-runs tool turned the call into
+  Claude's own subagent: that subagent has no run id, is absent from
+  `claude-proxy runs`, and cannot be watched, answered or killed, so a task
+  handed over this way could die unnoticed. The policy hook no longer lets an
+  Agent call through on that account either.
+
 ### Added
 
 - proxy-runs mod: an inbox per session. A file dropped in
