@@ -215,11 +215,11 @@ test('built-in agent types are not passed as --agent', async ($, on) => {
   expect(w.argvs.find(a => a[1] === 'run')).toEqual(['claude-proxy', 'run', '-', '--json', '--name', 'look'])
 })
 
-test('remote_control false opts the run out of Remote Control', async ($, on) => {
+test('remote_control true opts the run into Remote Control', async ($, on) => {
   const w = world(on)
   await start($)
-  await $.tool.call({ tool: TOOL, tool_use_id: 'tu3', prompt: 'p', description: 'quiet', remote_control: false })
-  expect(w.argvs.find(a => a[1] === 'run')).toEqual(['claude-proxy', 'run', '-', '--json', '--name', 'quiet', '--no-remote-control'])
+  await $.tool.call({ tool: TOOL, tool_use_id: 'tu3', prompt: 'p', description: 'loud', remote_control: true })
+  expect(w.argvs.find(a => a[1] === 'run')).toEqual(['claude-proxy', 'run', '-', '--json', '--name', 'loud', '--remote-control'])
 })
 
 test('a run call with the wrong inputs is refused before it reaches claude-proxy', async ($, on) => {

@@ -86,7 +86,7 @@ function runArgv(input: Input): string[] {
   if (input.isolation === 'worktree') argv.push('--worktree')
   if (str(input.cwd)) argv.push('--cwd', str(input.cwd))
   if (input.mode) argv.push('--mode', input.mode)
-  if (input.remote_control === false) argv.push('--no-remote-control')
+  if (input.remote_control === true) argv.push('--remote-control')
   if (str(input.model)) argv.push('--', '--model', str(input.model))
   return argv
 }
@@ -665,7 +665,7 @@ export const register: Register = on => {
           },
           remote_control: {
             type: 'boolean',
-            description: 'Open the run in Remote Control, for claude.ai/code and the Claude app (default true)',
+            description: 'Open the run in Remote Control, for claude.ai/code and the Claude app (default false)',
           },
           cwd: { type: 'string', description: 'Working directory for the run' },
           name: { type: 'string', description: 'A label for the run (default: description)' },

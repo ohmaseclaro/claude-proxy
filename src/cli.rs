@@ -120,8 +120,11 @@ enum Command {
         #[arg(long, value_name = "MODE", default_value = "auto",
               value_parser = clap::builder::PossibleValuesParser::new(crate::asks::MODES))]
         mode: String,
-        /// Do not open the run in Remote Control (claude.ai/code, the Claude app).
+        /// Open the run in Remote Control (claude.ai/code, the Claude app).
         #[arg(long)]
+        remote_control: bool,
+        /// Kept for callers written when Remote Control was the default.
+        #[arg(long, hide = true)]
         no_remote_control: bool,
         /// Arguments for `claude`, after `--`.
         #[arg(last = true)]
@@ -318,6 +321,7 @@ fn dispatch(command: Command) -> Result<i32, String> {
             worktree,
             agent,
             mode,
+            remote_control,
             no_remote_control,
             claude_args,
         } => crate::agents::run(crate::agents::RunOpts {
@@ -331,7 +335,7 @@ fn dispatch(command: Command) -> Result<i32, String> {
             worktree,
             agent,
             mode,
-            remote_control: !no_remote_control,
+            remote_control: remote_control && !no_remote_control,
             claude_args,
         }),
         Command::Runs { json, all } => crate::agents::runs(json, all),
